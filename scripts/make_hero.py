@@ -204,7 +204,7 @@ def hero():
              f'class="{show(3.6, "scaleY(0)")}" style="transform-origin:{DIV}px {BOX["y"]+BOX["h"]/2}px"/>')
 
     left = (f'<g class="{show(3.9)}">{t(leftMid, BOX["y"]+30, "Shed", C["ink"], 15, " text-anchor=\"middle\" font-weight=\"700\"")}</g>'
-            f'<g class="{show(4.0)}">{t(leftMid, BOX["y"]+BOX["h"]-16, "Montréal, Québec", C["dim"], 12.5, " text-anchor=\"middle\"")}</g>')
+            f'<g class="{show(4.0)}">{t(leftMid, BOX["y"]+BOX["h"]-16, "Montreal, Canada", C["dim"], 12.5, " text-anchor=\"middle\"")}</g>')
 
     RX = DIV + 26
     rows = [("About", "h"),
