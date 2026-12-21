@@ -3,7 +3,7 @@
 Intro: A/T/G/C letters stream out of the centre, a lit 3D DNA double helix rises
 out of the depth, the window and welcome panel draw themselves in, the helix
 settles into its slot and keeps turning, and the prompt types a command.
-Palette: dark green + burgundy on near-black.
+Palette: lavender + violet (DeepMind theme) on neutral black and white.
 """
 import base64, math, os, random
 import numpy as np
@@ -14,13 +14,13 @@ def font_b64(weight):
         return base64.b64encode(fh.read()).decode()
 
 # ---------------------------------------------------------------- palette
-C = dict(screen="#0b0b0a", bar="#141413", ink="#ececea", soft="#a3a39f", dim="#666662",
-         line="#34342f", box="#4a4a44")
-TONES = {  # strand A = dark green, strand B = burgundy; 0 far/shadow .. 3 lit
-    "g": ["#16301f", "#245238", "#357a52", "#5a9e74"],
-    "b": ["#33111a", "#5e1b2b", "#8c2a3f", "#b44a5e"],
+C = dict(screen="#0b0b0b", bar="#141414", ink="#ececec", soft="#a3a3a3", dim="#666666",
+         line="#343434", box="#4a4a4a")
+TONES = {  # strand A = lavender, strand B = deep violet; 0 far/shadow .. 3 lit
+    "g": ["#3b3170", "#644eb9", "#a598db", "#cec4f0"],
+    "b": ["#231a4d", "#3f2f86", "#503ca4", "#735dc8"],
 }
-GREEN, BURG = "#245238", "#5e1b2b"
+GREEN, BURG = "#503ca4", "#2c2266"  # prompt segments: violet, then darker violet
 
 # ---------------------------------------------------------------- helix
 ART = dict(cols=32, rows=20, size=10.4, frames=60, loop=6.0)
@@ -190,7 +190,7 @@ def hero():
     # window chrome
     chrome = clk.anim([(2.8, {"o": 0}), (3.1, {"o": 1})])
     dots = "".join(f'<circle cx="{L+20+i*18}" cy="16" r="5.5" fill="{c}"/>'
-                   for i, c in enumerate([TONES["b"][2], "#4a4536", TONES["g"][2]]))
+                   for i, c in enumerate([TONES["b"][3], "#4a4a4a", TONES["g"][2]]))
     titlebar = (f'<g class="{chrome}"><path d="M{L} 12a12 12 0 0 1 12-12h{R-L-24}a12 12 0 0 1 12 12v{TOP-12}H{L}z" '
                 f'fill="{C["bar"]}"/>{dots}{t(W/2, 20.5, "~/shedlll — oh-my-spark", C["dim"], 12, " text-anchor=\"middle\"")}</g>')
 
@@ -240,9 +240,9 @@ def hero():
     s1, s2 = "shedlll", "~/projects"
     w1, w2 = len(s1) * 7.5 + 22, len(s2) * 7.5 + 26
     seg = (f'<path d="M{x0+4} {segY}h{w1-4}l10 {segH/2}-10 {segH/2}H{x0+4}a4 4 0 0 1-4-4v-{segH-8}a4 4 0 0 1 4-4z" fill="{GREEN}"/>'
-           f'{t(x0+11, segY+15.5, s1, "#d6eadc", 12.5, " font-weight=\"700\"")}'
+           f'{t(x0+11, segY+15.5, s1, "#f1eefc", 12.5, " font-weight=\"700\"")}'
            f'<path d="M{x0+w1} {segY}h{w2}l10 {segH/2}-10 {segH/2}H{x0+w1}l10-{segH/2}z" fill="{BURG}"/>'
-           f'{t(x0+w1+18, segY+15.5, s2, "#f0d3d9", 12.5)}')
+           f'{t(x0+w1+18, segY+15.5, s2, "#d9d2f5", 12.5)}')
     cmd = "brew install curiosity"; adv = 13.5 * 0.6
     tx = x0 + w1 + w2 + 26
     caret = t(tx, PY + 25, "❯", TONES["g"][3], 14)
@@ -275,11 +275,11 @@ def hero():
            + "".join(lcss) + clk.css() +
            "@media (prefers-reduced-motion:reduce){*{animation:none!important}.intro{display:none}}")
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Animated terminal card for Shed, Montréal: a spinning ASCII DNA helix in dark green and burgundy. Heading toward AI engineering or bioengineering; wrote an antivirus in C. Stack: C, Python, Three.js, Claude API. Builds on Windows and macOS. Speaks English, French and Arabic.">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Animated terminal card for Shed, Montréal: a spinning ASCII DNA helix in lavender and violet. Heading toward AI engineering or bioengineering; wrote an antivirus in C. Stack: C, Python, Three.js, Claude API. Builds on Windows and macOS. Speaks English, French and Arabic.">
 <title>Shed</title>
 <defs><clipPath id="win"><rect x="{L}" y="0" width="{R-L}" height="{H-4}" rx="12"/></clipPath></defs>
 <style>{css}</style>
-<rect x="{L}" y="0" width="{R-L}" height="{H-4}" rx="12" fill="{C["screen"]}" stroke="#1e1e1c"/>
+<rect x="{L}" y="0" width="{R-L}" height="{H-4}" rx="12" fill="{C["screen"]}" stroke="#1e1e1e"/>
 <g clip-path="url(#win)">
 <g class="intro {warp}">{"".join(letters)}</g>
 {panel}
