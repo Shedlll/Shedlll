@@ -156,7 +156,10 @@ def hero():
                   for i, (ch, cl) in enumerate(frames))
     artW, artH = ART["cols"] * ART["size"] * 0.6, ART["rows"] * ART["size"]
     leftMid = BOX["x"] + (DIV - BOX["x"]) / 2
-    slot = (leftMid - artW / 2 + 10, BOX["y"] + 40)
+    # centre the helix on its column by its actual ink extent across all frames, not its grid
+    ink = [c for ch, _ in frames for row in ch for c, x in enumerate(row) if x != " "]
+    inkMid = (min(ink) + max(ink) + 1) / 2 * ART["size"] * 0.6
+    slot = (leftMid - inkMid, BOX["y"] + 40)
     at = lambda x, y, s: f"translate({x:.1f}px,{y:.1f}px) scale({s})"
     big, cx, cy = 1.5, W / 2, H / 2 + 4
     centre = at(cx - artW * big / 2, cy - artH * big / 2, big)
